@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050b1a">
+<title>آدرس‌های MAC و Ethernet مبتنی بر Switch</title>
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+<style>
+:root {
+  --bg: #050b1a;
+  --panel: rgba(14, 31, 62, 0.82);
+  --panel-strong: rgba(17, 40, 78, 0.94);
+  --border: rgba(116, 164, 244, 0.24);
+  --grid: rgba(89, 143, 235, 0.075);
+  --blue: #4f8cff;
+  --blue-soft: #8bb6ff;
+  --light: #a9ccff;
+  --cyan: #28d8ff;
+  --text: #edf4ff;
+  --muted: #a0b3d5;
+  --muted-2: #7188b3;
+  --font: "Vazirmatn", Tahoma, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #020611;
+  color: var(--text);
+  font-family: var(--font);
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.viewport {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 16% 18%, rgba(33, 96, 186, 0.14), transparent 34%),
+    radial-gradient(circle at 85% 82%, rgba(20, 159, 210, 0.08), transparent 32%),
+    #020611;
+}
+
+.stage {
+  position: absolute;
+  width: 1920px;
+  height: 1080px;
+  left: 50%;
+  top: 50%;
+  overflow: hidden;
+  transform-origin: center center;
+  background:
+    radial-gradient(circle at 1px 1px, rgba(125, 174, 255, 0.22) 1.5px, transparent 2.2px) 0 0 / 80px 80px,
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 80px 80px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 80px 80px,
+    radial-gradient(ellipse at 10% 0%, rgba(40, 216, 255, 0.12), transparent 43%),
+    radial-gradient(ellipse at 95% 100%, rgba(79, 140, 255, 0.15), transparent 48%),
+    var(--bg);
+  box-shadow: 0 30px 100px rgba(0, 0, 0, 0.5);
+}
+
+.stage::before,
+.stage::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  border: 1px solid rgba(112, 162, 244, 0.08);
+  border-radius: 50%;
+}
+
+.stage::before {
+  width: 760px;
+  height: 760px;
+  left: -480px;
+  top: -510px;
+}
+
+.stage::after {
+  width: 620px;
+  height: 620px;
+  right: -390px;
+  bottom: -410px;
+}
+
+.en {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+  font-family: Arial, Tahoma, sans-serif;
+  letter-spacing: 0.15px;
+}
+
+.top-tag {
+  position: absolute;
+  z-index: 5;
+  top: 34px;
+  left: 104px;
+  direction: ltr;
+  font-size: 22px;
+  letter-spacing: 3px;
+  color: var(--muted-2);
+  font-family: Arial, sans-serif;
+}
+
+.top-tag span {
+  color: var(--cyan);
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 80px 112px 160px;
+  display: none;
+  overflow: hidden;
+  text-align: right;
+  direction: rtl;
+}
+
+.slide.active {
+  display: block;
+  animation: slideEnter 260ms ease both;
+}
+
+@keyframes slideEnter {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.slide-title {
+  max-width: 1680px;
+  color: var(--text);
+  font-size: 56px;
+  line-height: 1.38;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+
+.title-rule {
+  width: 148px;
+  height: 6px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, var(--blue), var(--cyan));
+  box-shadow: 0 0 22px rgba(40, 216, 255, 0.22);
+  margin-bottom: 34px;
+}
+
+.slide-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 54px;
+  align-items: center;
+  height: 700px;
+}
+
+.col-text,
+.col-visual {
+  min-width: 0;
+}
+
+.col-visual {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  gap: 22px;
+}
+
+.point-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  font-size: 32px;
+  line-height: 1.62;
+}
+
+.point-list li {
+  position: relative;
+  padding-right: 36px;
+}
+
+.point-list li::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 17px;
+  width: 13px;
+  height: 13px;
+  border-radius: 4px;
+  transform: rotate(45deg);
+  background: linear-gradient(135deg, var(--blue), var(--cyan));
+  box-shadow: 0 0 14px rgba(40, 216, 255, 0.45);
+}
+
+.card {
+  position: relative;
+  min-width: 0;
+  background: linear-gradient(145deg, rgba(18, 43, 82, 0.82), rgba(10, 25, 52, 0.86));
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 26px 30px;
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.035);
+}
+
+.card h3 {
+  color: var(--cyan);
+  font-size: 30px;
+  line-height: 1.45;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.card p,
+.card li {
+  color: var(--text);
+  font-size: 26px;
+  line-height: 1.65;
+}
+
+.card-row {
+  display: flex;
+  gap: 22px;
+}
+
+.card-row .card {
+  flex: 1;
+}
+
+.source {
+  position: absolute;
+  right: 112px;
+  bottom: 124px;
+  color: var(--muted-2);
+  font-size: 23px;
+  line-height: 1.4;
+}
+
+.caption-note {
+  color: var(--muted-2);
+  font-size: 19px;
+  line-height: 1.5;
+  margin-top: 10px;
+}
+
+.svg-label {
+  fill: var(--text);
+  font-size: 24px;
+  font-family: var(--font);
+}
+
+.svg-muted {
+  fill: var(--muted);
+  font-size: 21px;
+  font-family: var(--font);
+}
+
+.svg-cyan {
+  fill: var(--cyan);
+  font-size: 25px;
+  font-family: var(--font);
+  font-weight: 700;
+}
+
+.wire {
+  stroke: var(--blue);
+  stroke-width: 3.5;
+  fill: none;
+}
+
+.wire-dim {
+  stroke: rgba(132, 169, 230, 0.36);
+  stroke-width: 3;
+  fill: none;
+  stroke-dasharray: 8 8;
+}
+
+.wire-hot {
+  stroke: var(--cyan);
+  stroke-width: 4.5;
+  fill: none;
+}
+
+.flow {
+  stroke-dasharray: 11 10;
+  animation: flow 1.8s linear infinite;
+}
+
+@keyframes flow {
+  to { stroke-dashoffset: -42; }
+}
+
+.node {
+  color: var(--blue-soft);
+}
+
+.node-hot {
+  color: var(--cyan);
+}
+
+.box {
+  fill: rgba(79, 140, 255, 0.12);
+  stroke: var(--blue);
+  stroke-width: 2.5;
+}
+
+.box-hot {
+  fill: rgba(40, 216, 255, 0.09);
+  stroke: var(--cyan);
+  stroke-width: 2.5;
+}
+
+.row-bg {
+  fill: rgba(120, 170, 255, 0.045);
+  stroke: var(--border);
+  stroke-width: 1.5;
+}
+
+.glow {
+  filter: url(#softGlow);
+}
+
+.controls {
+  position: absolute;
+  z-index: 10;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 112px;
+  padding: 0 112px;
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  direction: ltr;
+  background: linear-gradient(180deg, transparent, rgba(2, 7, 19, 0.42));
+}
+
+.nav-button {
+  min-width: 190px;
+  height: 68px;
+  padding: 0 24px;
+  border: 1.5px solid rgba(79, 140, 255, 0.72);
+  border-radius: 40px;
+  background: rgba(13, 31, 62, 0.9);
+  color: var(--light, #a9ccff);
+  font-family: var(--font);
+  font-size: 27px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  cursor: pointer;
+  transition: background 180ms ease, border-color 180ms ease, box-shadow 180ms ease, opacity 180ms ease;
+}
+
+.nav-button:hover:not(:disabled) {
+  background: rgba(40, 216, 255, 0.14);
+  border-color: var(--cyan);
+  box-shadow: 0 0 24px rgba(40, 216, 255, 0.16);
+}
+
+.nav-button:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 4px;
+}
+
+.nav-button:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+.nav-button svg {
+  width: 28px;
+  height: 28px;
+  flex: none;
+}
+
+#prevButton { order: 1; }
+#progressTrack { order: 2; flex: 1; }
+#nextButton { order: 3; }
+
+.progress-track {
+  height: 6px;
+  border-radius: 10px;
+  background: rgba(120, 170, 255, 0.16);
+  overflow: hidden;
+  position: relative;
+  direction: rtl;
+}
+
+.progress-fill {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: 12.5%;
+  border-radius: 10px;
+  background: linear-gradient(90deg, var(--blue), var(--cyan));
+  box-shadow: 0 0 14px rgba(40, 216, 255, 0.42);
+  transition: width 280ms ease;
+}
+
+.slide-counter {
+  position: absolute;
+  z-index: 10;
+  bottom: 78px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font);
+  font-size: 22px;
+  color: var(--muted-2);
+  direction: rtl;
+  white-space: nowrap;
+}
+
+.cover-art {
+  position: absolute;
+  left: 38px;
+  top: 155px;
+  width: 740px;
+  height: 690px;
+}
+
+.cover-content {
+  position: absolute;
+  right: 112px;
+  top: 124px;
+  width: 1000px;
+}
+
+.cover-kicker {
+  color: var(--cyan);
+  font-size: 24px;
+  letter-spacing: 1px;
+  margin-bottom: 14px;
+  font-weight: 600;
+}
+
+.cover-title {
+  font-size: 61px;
+  line-height: 1.42;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.cover-subtitle {
+  color: var(--blue-soft);
+  font-size: 30px;
+  line-height: 1.65;
+  margin: 22px 0 30px;
+}
+
+.cover-meta {
+  display: grid;
+  grid-template-columns: 1.45fr 0.85fr;
+  gap: 20px;
+}
+
+.cover-meta .card {
+  padding: 20px 26px;
+}
+
+.cover-meta h3 {
+  color: var(--cyan);
+  font-size: 26px;
+  margin-bottom: 8px;
+}
+
+.cover-meta ul {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 20px;
+  row-gap: 5px;
+}
+
+.cover-meta li,
+.cover-meta p {
+  color: var(--text);
+  font-size: 24px;
+  line-height: 1.65;
+}
+
+.cover-footer {
+  color: var(--muted-2);
+  font-size: 20px;
+  margin-top: 18px;
+}
+
+.mac-type-card {
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
+}
+
+.mac-type-card strong {
+  font-family: Arial, sans-serif;
+  color: var(--cyan);
+  font-size: 25px;
+  direction: ltr;
+  text-align: right;
+}
+
+.mac-type-card span {
+  color: var(--text);
+  font-size: 24px;
+}
+
+.field-bar {
+  display: flex;
+  direction: ltr;
+  gap: 5px;
+  height: 112px;
+  width: 100%;
+}
+
+.field {
+  min-width: 0;
+  flex: 1;
+  padding: 7px 5px;
+  border-radius: 11px;
+  border: 1.5px solid rgba(79, 140, 255, 0.62);
+  background: linear-gradient(180deg, rgba(79, 140, 255, 0.22), rgba(79, 140, 255, 0.08));
+  color: var(--text);
+  font-family: Arial, Tahoma, sans-serif;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.field small {
+  display: block;
+  color: var(--muted);
+  font-size: 17px;
+  font-weight: 500;
+  margin-top: 5px;
+}
+
+.field.addr {
+  background: linear-gradient(180deg, rgba(169, 204, 255, 0.32), rgba(79, 140, 255, 0.12));
+  border-color: var(--blue-soft);
+  box-shadow: inset 0 0 16px rgba(169, 204, 255, 0.07);
+}
+
+.field.addr small { color: #d9e8ff; }
+.field.data { flex: 4.2; }
+.field.medium { flex: 1.45; }
+.field.small-field { flex: 0.82; }
+
+.frame-heading {
+  font-family: Arial, sans-serif;
+  direction: ltr;
+  text-align: left;
+  font-size: 25px;
+  font-weight: 700;
+  color: var(--cyan);
+  margin: 12px 0 10px;
+}
+
+.frame-note {
+  font-size: 19px;
+  color: var(--muted-2);
+  margin-top: 10px;
+}
+
+.frame-bottom {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  margin-top: 24px;
+}
+
+.frame-bottom .card {
+  min-height: 138px;
+  padding: 20px 25px;
+}
+
+.frame-bottom h3 { font-size: 26px; }
+.frame-bottom p { font-size: 23px; }
+
+.collision-layout {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 50px;
+  align-items: center;
+  height: 700px;
+}
+
+.collision-callout {
+  margin-top: 24px;
+  padding: 20px 24px;
+  border-radius: 18px;
+  border: 1px solid rgba(40, 216, 255, 0.25);
+  background: rgba(40, 216, 255, 0.06);
+  color: var(--blue-soft);
+  font-size: 24px;
+  line-height: 1.6;
+}
+
+.switch-layout {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 44px;
+  align-items: center;
+  height: 700px;
+}
+
+.switch-layout .point-list {
+  font-size: 29px;
+  gap: 15px;
+}
+
+.switch-layout .point-list li::before { top: 15px; }
+
+.duplex-card {
+  margin-top: 22px;
+  padding: 18px 22px;
+}
+
+.duplex-card p {
+  font-size: 23px;
+  line-height: 1.6;
+}
+
+.forward-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 44px;
+  align-items: center;
+  height: 420px;
+}
+
+.forward-layout .point-list {
+  font-size: 29px;
+  gap: 14px;
+}
+
+.transfer-methods {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  margin-top: 12px;
+}
+
+.transfer-methods .card {
+  min-height: 185px;
+  padding: 20px 25px;
+}
+
+.transfer-methods h3 {
+  direction: ltr;
+  text-align: right;
+  font-family: Arial, sans-serif;
+  font-size: 26px;
+}
+
+.transfer-methods p { font-size: 23px; }
+
+.vlan-layout {
+  display: grid;
+  grid-template-columns: 0.98fr 1.02fr;
+  gap: 42px;
+  align-items: center;
+  height: 700px;
+}
+
+.vlan-layout .point-list {
+  font-size: 29px;
+  gap: 13px;
+}
+
+.vlan-layout .point-list li::before { top: 15px; }
+
+.vlan-method-note {
+  padding: 18px 23px;
+  margin-top: 19px;
+  font-size: 22px;
+  line-height: 1.6;
+}
+
+.tag-card {
+  margin-top: 18px;
+  padding: 17px 19px;
+}
+
+.tag-card h3 { font-size: 25px; margin-bottom: 12px; }
+.tag-card .field-bar { height: 96px; }
+.tag-card .field { font-size: 17px; }
+.tag-card .field small { font-size: 15px; }
+.tag-card p {
+  color: var(--muted);
+  font-size: 18px;
+  margin-top: 12px;
+  line-height: 1.5;
+}
+
+.summary-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  position: relative;
+  z-index: 2;
+  margin-top: 10px;
+}
+
+.summary-list li {
+  min-height: 132px;
+  padding: 20px 24px;
+  font-size: 25px;
+  line-height: 1.55;
+  display: flex;
+  align-items: center;
+}
+
+.thanks {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  margin-top: 23px;
+}
+
+.thanks h2 {
+  color: var(--cyan);
+  font-size: 51px;
+  font-weight: 800;
+  line-height: 1.35;
+  text-shadow: 0 0 28px rgba(40, 216, 255, 0.24);
+}
+
+.thanks p {
+  color: var(--blue-soft);
+  font-size: 24px;
+  margin-top: 5px;
+}
+
+.sources-text {
+  position: relative;
+  z-index: 2;
+  margin-top: 17px;
+  text-align: center;
+  font-size: 18px;
+  color: var(--muted-2);
+  line-height: 1.6;
+}
+
+.end-art {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide.active {
+    animation: none;
+  }
+
+  .progress-fill,
+  .nav-button {
+    transition: none;
+  }
+
+  .flow {
+    animation: none;
+  }
+}
+</style>
+</head>
+<body>
+<div class="viewport">
+  <div class="stage" id="stage">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <filter id="softGlow" x="-35%" y="-35%" width="170%" height="170%">
+          <feGaussianBlur stdDeviation="4" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <linearGradient id="screenFill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="currentColor" stop-opacity="0.28"/>
+          <stop offset="1" stop-color="currentColor" stop-opacity="0.04"/>
+        </linearGradient>
+      </defs>
+      <symbol id="icon-pc" viewBox="0 0 100 88">
+        <rect x="8" y="5" width="84" height="57" rx="7" fill="url(#screenFill)" stroke="currentColor" stroke-width="3"/>
+        <path d="M22 47l17-15 13 9 20-22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-opacity="0.68" stroke-linecap="round"/>
+        <path d="M50 62v14M31 80h38" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="icon-switch" viewBox="0 0 180 60">
+        <rect x="4" y="7" width="172" height="46" rx="10" fill="url(#screenFill)" stroke="currentColor" stroke-width="3"/>
+        <g fill="none" stroke="currentColor" stroke-width="2.5">
+          <rect x="19" y="20" width="15" height="18" rx="2"/>
+          <rect x="44" y="20" width="15" height="18" rx="2"/>
+          <rect x="69" y="20" width="15" height="18" rx="2"/>
+          <rect x="94" y="20" width="15" height="18" rx="2"/>
+          <rect x="119" y="20" width="15" height="18" rx="2"/>
+        </g>
+        <circle cx="153" cy="29" r="4" fill="currentColor"/>
+      </symbol>
+    </svg>
+
+    <div class="top-tag"><span>MAC</span> · ETHERNET · SWITCH</div>
+
+    <section class="slide active" id="slide-1" aria-label="اسلاید عنوان">
+      <svg class="cover-art" viewBox="0 0 800 700" aria-hidden="true">
+        <circle cx="400" cy="350" r="300" fill="none" stroke="rgba(120,170,255,0.18)" stroke-dasharray="4 11" stroke-width="2"/>
+        <circle cx="400" cy="350" r="218" fill="none" stroke="rgba(120,170,255,0.13)" stroke-width="2"/>
+        <circle cx="400" cy="350" r="128" fill="none" stroke="rgba(40,216,255,0.16)" stroke-width="2"/>
+        <g class="wire flow">
+          <path d="M400 350L130 150M400 350L670 150M400 350L130 550M400 350L670 550"/>
+        </g>
+        <use href="#icon-switch" class="node-hot glow" x="300" y="320" width="200" height="68"/>
+        <use href="#icon-pc" class="node glow" x="70" y="95" width="120" height="105"/>
+        <use href="#icon-pc" class="node glow" x="610" y="95" width="120" height="105"/>
+        <use href="#icon-pc" class="node glow" x="70" y="505" width="120" height="105"/>
+        <use href="#icon-pc" class="node glow" x="610" y="505" width="120" height="105"/>
+        <text class="svg-muted" x="130" y="235" text-anchor="middle">PC 01</text>
+        <text class="svg-muted" x="670" y="235" text-anchor="middle">PC 02</text>
+        <text class="svg-muted" x="130" y="650" text-anchor="middle">PC 03</text>
+        <text class="svg-muted" x="670" y="650" text-anchor="middle">PC 04</text>
+        <circle cx="400" cy="350" r="7" fill="#28d8ff" class="glow"/>
+      </svg>
+
+      <div class="cover-content">
+        <div class="cover-kicker">ارائهٔ دانشگاهی · شبکه‌های کامپیوتری</div>
+        <h1 class="cover-title">آشنایی با آدرس‌های <span class="en">MAC</span> در تکنولوژی <span class="en">Ethernet</span> و <span class="en">Ethernet</span> مبتنی بر <span class="en">Switch</span></h1>
+        <div class="title-rule" style="margin-top:22px;margin-bottom:0"></div>
+        <p class="cover-subtitle">بررسی ساختار فریم، آدرس‌دهی و نحوهٔ انتقال اطلاعات در شبکه‌های <span class="en">Ethernet</span></p>
+        <div class="cover-meta">
+          <div class="card">
+            <h3>اعضای گروه</h3>
+            <ul>
+              <li>آرمین ریحانی</li>
+              <li>ابوالفضل قطب‌الدینی</li>
+              <li>امیر مهدی مومنی فرد</li>
+              <li>ایمان نیکوبین</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>استاد</h3>
+            <p>استاد مینویی</p>
+          </div>
+        </div>
+        <div class="cover-footer">فناوری Ethernet · آدرس MAC · شبکه‌های مبتنی بر سوئیچ</div>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-2" aria-label="آشنایی با آدرس MAC">
+      <h2 class="slide-title">آدرس <span class="en">MAC</span> چیست و چه نقشی در <span class="en">Ethernet</span> دارد؟</h2>
+      <div class="title-rule"></div>
+      <div class="slide-body">
+        <div class="col-text">
+          <ul class="point-list">
+            <li><span class="en">MAC</span> مخفف <span class="en">Media Access Control</span> است.</li>
+            <li>آدرس دستگاه‌ها در شبکهٔ <span class="en">Ethernet</span> را مشخص می‌کند.</li>
+            <li>طول آدرس برابر ۴۸ بیت، یعنی ۶ بایت است.</li>
+            <li><span class="en">Source Address</span>: آدرس مبدأ فریم.</li>
+            <li><span class="en">Destination Address</span>: آدرس مقصد فریم.</li>
+          </ul>
+          <div class="card-row" style="margin-top:26px">
+            <div class="card mac-type-card">
+              <strong>Globally Administered</strong>
+              <span>آدرس جهانی</span>
+            </div>
+            <div class="card mac-type-card">
+              <strong>Locally Administered</strong>
+              <span>آدرس محلی</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-visual">
+          <svg viewBox="0 0 760 640" role="img" aria-label="مقایسه Unicast، Multicast و Broadcast">
+            <rect class="row-bg" x="0" y="0" width="760" height="198" rx="18"/>
+            <rect class="row-bg" x="0" y="218" width="760" height="198" rx="18"/>
+            <rect class="row-bg" x="0" y="436" width="760" height="198" rx="18"/>
+            <path class="wire-dim" d="M145 112L520 48M145 112L520 110"/>
+            <path class="wire-hot glow" d="M145 112L520 170"/>
+            <use href="#icon-pc" class="node glow" x="54" y="78" width="92" height="80"/>
+            <use href="#icon-pc" class="node" x="520" y="22" width="72" height="64"/>
+            <use href="#icon-pc" class="node" x="520" y="84" width="72" height="64"/>
+            <use href="#icon-pc" class="node-hot glow" x="520" y="145" width="72" height="64"/>
+            <path class="wire-hot glow" d="M145 330L520 266M145 330L520 328"/>
+            <path class="wire-dim" d="M145 330L520 390"/>
+            <use href="#icon-pc" class="node glow" x="54" y="296" width="92" height="80"/>
+            <use href="#icon-pc" class="node-hot glow" x="520" y="240" width="72" height="64"/>
+            <use href="#icon-pc" class="node-hot glow" x="520" y="302" width="72" height="64"/>
+            <use href="#icon-pc" class="node" x="520" y="364" width="72" height="64"/>
+            <path class="wire-hot glow" d="M145 548L520 484M145 548L520 546M145 548L520 608"/>
+            <use href="#icon-pc" class="node glow" x="54" y="514" width="92" height="80"/>
+            <use href="#icon-pc" class="node-hot glow" x="520" y="458" width="72" height="64"/>
+            <use href="#icon-pc" class="node-hot glow" x="520" y="520" width="72" height="64"/>
+            <use href="#icon-pc" class="node-hot glow" x="520" y="582" width="72" height="64"/>
+          </svg>
+        </div>
+      </div>
+      <div class="source">منبع: صفحهٔ ۲۶۰ کتاب</div>
+    </section>
+
+    <section class="slide" id="slide-3" aria-label="ساختار فریم Ethernet">
+      <h2 class="slide-title">ساختار فریم <span class="en">Ethernet</span></h2>
+      <div class="title-rule"></div>
+
+      <div class="frame-heading">DIX Ethernet</div>
+      <div class="field-bar">
+        <div class="field small-field">Preamble<small>۸ بایت</small></div>
+        <div class="field addr medium">Destination<br>Address<small>۶ بایت</small></div>
+        <div class="field addr medium">Source<br>Address<small>۶ بایت</small></div>
+        <div class="field small-field">Type<small>۲ بایت</small></div>
+        <div class="field data">Data<small>۰ تا ۱۵۰۰ بایت</small></div>
+        <div class="field medium">Pad<small>۰ تا ۴۶ بایت</small></div>
+        <div class="field small-field">Checksum<small>۴ بایت</small></div>
+      </div>
+
+      <div class="frame-heading" style="margin-top:28px">IEEE 802.3</div>
+      <div class="field-bar">
+        <div class="field small-field">Preamble<small>۷ بایت</small></div>
+        <div class="field small-field">SOF<small>۱ بایت</small></div>
+        <div class="field addr medium">Destination<br>Address<small>۶ بایت</small></div>
+        <div class="field addr medium">Source<br>Address<small>۶ بایت</small></div>
+        <div class="field small-field">Length<small>۲ بایت</small></div>
+        <div class="field data">Data<small>۰ تا ۱۵۰۰ بایت</small></div>
+        <div class="field medium">Pad<small>۰ تا ۴۶ بایت</small></div>
+        <div class="field small-field">Checksum<small>۴ بایت</small></div>
+      </div>
+      <div class="frame-note">نمایش فیلدها شماتیک است و طول مستطیل‌ها متناسب با مقیاس واقعی بایت‌ها نیست.</div>
+
+      <div class="frame-bottom">
+        <div class="card">
+          <h3><span class="en">Type</span> در قالب <span class="en">DIX</span></h3>
+          <p>نوع پروتکل یا فرایندی را مشخص می‌کند که فریم باید به آن تحویل داده شود.</p>
+        </div>
+        <div class="card">
+          <h3><span class="en">Length</span> در قالب <span class="en">IEEE 802.3</span></h3>
+          <p>طول دادهٔ داخل فریم را مشخص می‌کند.</p>
+        </div>
+      </div>
+      <div class="source">منبع: صفحات ۲۶۰ و ۲۶۱، شکل ۴-۱۷</div>
+    </section>
+
+    <section class="slide" id="slide-4" aria-label="تصادم و CSMA/CD">
+      <h2 class="slide-title"><span class="en">Collision</span> و پروتکل <span class="en">CSMA/CD</span></h2>
+      <div class="title-rule"></div>
+      <div class="collision-layout">
+        <div class="col-text">
+          <ul class="point-list">
+            <li>در <span class="en">Ethernet</span> اشتراکی، چند دستگاه از یک رسانهٔ انتقال استفاده می‌کنند.</li>
+            <li>ارسال هم‌زمان می‌تواند باعث تصادم شود.</li>
+            <li><span class="en">CSMA/CD</span> دسترسی به رسانه را مدیریت و تصادم را تشخیص می‌دهد.</li>
+            <li>پس از تشخیص تصادم، ارسال متوقف می‌شود و دستگاه برای تلاش دوباره منتظر می‌ماند.</li>
+            <li><span class="en">Binary Exponential Backoff</span> زمان انتظار تصادفی پیش از ارسال مجدد را تعیین می‌کند.</li>
+          </ul>
+          <div class="collision-callout">این سازوکار به مدیریت استفاده از رسانهٔ مشترک کمک می‌کند.</div>
+        </div>
+        <div class="col-visual">
+          <svg viewBox="0 0 760 560" role="img" aria-label="وقوع تصادم در رسانه انتقال مشترک">
+            <use href="#icon-pc" class="node glow" x="38" y="42" width="140" height="122"/>
+            <use href="#icon-pc" class="node glow" x="582" y="42" width="140" height="122"/>
+            <text class="svg-label" x="108" y="190" text-anchor="middle">A</text>
+            <text class="svg-label" x="652" y="190" text-anchor="middle">B</text>
+            <path d="M108 205V275M652 205V275" class="wire"/>
+            <path d="M35 275H725" stroke="#4f8cff" stroke-width="10" stroke-linecap="round"/>
+            <text class="svg-muted" x="380" y="322" text-anchor="middle">Shared Medium</text>
+            <circle r="12" cy="275" fill="#a9ccff" class="glow">
+              <animate attributeName="cx" values="108;372;372;108" keyTimes="0;0.45;0.58;1" dur="4.2s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.45;0.58;1" dur="4.2s" repeatCount="indefinite"/>
+            </circle>
+            <circle r="12" cy="275" fill="#28d8ff" class="glow">
+              <animate attributeName="cx" values="652;388;388;652" keyTimes="0;0.45;0.58;1" dur="4.2s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.45;0.58;1" dur="4.2s" repeatCount="indefinite"/>
+            </circle>
+            <g class="glow" opacity="0">
+              <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.45;0.52;0.82;1" dur="4.2s" repeatCount="indefinite"/>
+              <path d="M380 220l13 31 31-13-19 29 27 17-33 2 4 32-23-23-23 23 4-32-33-2 27-17-19-29 31 13z" fill="#28d8ff"/>
+            </g>
+            <text class="svg-cyan" x="380" y="390" text-anchor="middle">Collision</text>
+            <rect x="110" y="438" width="540" height="62" rx="15" class="box"/>
+            <text class="svg-label" x="380" y="477" text-anchor="middle">Binary Exponential Backoff</text>
+            <text class="svg-muted" x="380" y="535" text-anchor="middle">انتظار و تلاش مجدد برای ارسال</text>
+          </svg>
+        </div>
+      </div>
+      <div class="source">منبع: صفحات ۲۶۱ تا ۲۶۳ کتاب</div>
+    </section>
+
+    <section class="slide" id="slide-5" aria-label="ساختار Ethernet مبتنی بر Switch">
+      <h2 class="slide-title">ساختار <span class="en">Ethernet</span> مبتنی بر <span class="en">Switch</span></h2>
+      <div class="title-rule"></div>
+      <div class="switch-layout">
+        <div class="col-text">
+          <p style="font-size:30px;line-height:1.65;margin-bottom:18px">دستگاه‌ها از طریق کابل شبکه به پورت‌های سوئیچ متصل می‌شوند.</p>
+          <ul class="point-list">
+            <li><span class="en">Port</span>: محل اتصال دستگاه یا پیوند شبکه.</li>
+            <li><span class="en">Line Card</span>: کارت رابط دارای چندین پورت اتصال.</li>
+            <li><span class="en">Backplane</span>: مسیر ارتباطی داخلی و پرسرعت میان کارت‌ها.</li>
+            <li><span class="en">RAM Buffer</span>: حافظهٔ موقت برای نگهداری فریم‌ها در کارت اتصال.</li>
+          </ul>
+          <div class="card duplex-card">
+            <h3><span class="en">Full Duplex</span></h3>
+            <p>امکان ارسال و دریافت هم‌زمان اطلاعات در دو جهت فراهم می‌شود.</p>
+          </div>
+          <div class="caption-note">هر پورت سوئیچ حوزهٔ تصادم مستقل خود را دارد؛ اتصال چند دستگاه از طریق هاب، رسانهٔ آن بخش را مشترک می‌کند.</div>
+        </div>
+        <div class="col-visual">
+          <svg viewBox="0 0 800 660" role="img" aria-label="ساختار داخلی سوئیچ شامل Line Card و Backplane">
+            <rect x="45" y="72" width="710" height="390" rx="24" fill="rgba(10,26,55,.64)" stroke="rgba(40,216,255,.36)" stroke-width="3"/>
+            <text class="svg-cyan" x="400" y="54" text-anchor="middle">Switch</text>
+            <rect x="92" y="118" width="250" height="218" rx="16" class="box"/>
+            <rect x="458" y="118" width="250" height="218" rx="16" class="box"/>
+            <text class="svg-label" x="217" y="154" text-anchor="middle">Line Card 1</text>
+            <text class="svg-label" x="583" y="154" text-anchor="middle">Line Card 2</text>
+            <g fill="rgba(40,216,255,.10)" stroke="#28d8ff" stroke-width="2">
+              <rect x="122" y="184" width="38" height="44" rx="5"/><rect x="174" y="184" width="38" height="44" rx="5"/><rect x="226" y="184" width="38" height="44" rx="5"/><rect x="278" y="184" width="38" height="44" rx="5"/>
+              <rect x="488" y="184" width="38" height="44" rx="5"/><rect x="540" y="184" width="38" height="44" rx="5"/><rect x="592" y="184" width="38" height="44" rx="5"/><rect x="644" y="184" width="38" height="44" rx="5"/>
+            </g>
+            <text class="svg-muted" x="217" y="263" text-anchor="middle">۴ پورت اتصال</text>
+            <text class="svg-muted" x="583" y="263" text-anchor="middle">۴ پورت اتصال</text>
+            <rect x="130" y="286" width="174" height="34" rx="8" class="box-hot"/>
+            <rect x="496" y="286" width="174" height="34" rx="8" class="box-hot"/>
+            <text class="svg-muted" x="217" y="310" text-anchor="middle">RAM Buffer</text>
+            <text class="svg-muted" x="583" y="310" text-anchor="middle">RAM Buffer</text>
+            <path class="wire-hot" d="M217 336V372M583 336V372"/>
+            <rect x="185" y="372" width="430" height="58" rx="13" class="box-hot glow"/>
+            <text class="svg-label" x="400" y="408" text-anchor="middle">Backplane</text>
+            <text class="svg-muted" x="400" y="500" text-anchor="middle">اتصال دستگاه‌ها از طریق پورت‌های سوئیچ</text>
+          </svg>
+        </div>
+      </div>
+      <div class="source">منبع: صفحات ۲۶۶ و ۲۶۷ کتاب، شکل ۴-۲۰</div>
+    </section>
+
+    <section class="slide" id="slide-6" aria-label="نحوهٔ انتقال فریم در Switch">
+      <h2 class="slide-title">سوئیچ چگونه فریم‌ها را به مقصد می‌رساند؟</h2>
+      <div class="title-rule"></div>
+      <div class="forward-layout">
+        <div class="col-text">
+          <ul class="point-list">
+            <li>کارت دریافت‌کننده، آدرس مقصد را از سرآیند فریم استخراج می‌کند.</li>
+            <li>آدرس مقصد در جدول آدرس‌ها جست‌وجو می‌شود تا محل مقصد مشخص شود.</li>
+            <li>اگر مقصد به همان کارت متصل باشد، فریم به پورت مربوط هدایت می‌شود.</li>
+            <li>اگر مقصد روی کارت دیگری باشد، فریم از طریق <span class="en">Backplane</span> به کارت مناسب می‌رسد.</li>
+          </ul>
+        </div>
+        <div class="col-visual">
+          <svg viewBox="0 0 780 350" role="img" aria-label="مراحل بررسی آدرس مقصد و هدایت فریم در سوئیچ">
+            <use href="#icon-pc" class="node glow" x="15" y="88" width="112" height="98"/>
+            <use href="#icon-pc" class="node glow" x="650" y="88" width="112" height="98"/>
+            <use href="#icon-switch" class="node-hot glow" x="290" y="100" width="200" height="66"/>
+            <text class="svg-label" x="70" y="70" text-anchor="middle">Computer A</text>
+            <text class="svg-label" x="705" y="70" text-anchor="middle">Computer B</text>
+            <text class="svg-cyan" x="390" y="85" text-anchor="middle">Switch</text>
+            <path class="wire-hot flow" d="M127 140H290"/>
+            <path class="wire-hot flow" d="M490 140H650"/>
+            <text class="svg-muted" x="205" y="122" text-anchor="middle">Frame</text>
+            <text class="svg-muted" x="570" y="122" text-anchor="middle">Forward</text>
+            <rect x="274" y="222" width="232" height="72" rx="13" class="box"/>
+            <text class="svg-label" x="390" y="251" text-anchor="middle">جدول آدرس‌ها</text>
+            <text class="svg-muted" x="390" y="278" text-anchor="middle">آدرس مقصد ← محل اتصال</text>
+            <path class="wire-dim" d="M390 222V169"/>
+            <path class="wire-dim" d="M390 294V322"/>
+            <text class="svg-muted" x="390" y="346" text-anchor="middle">بررسی آدرس و انتخاب مسیر خروجی</text>
+          </svg>
+        </div>
+      </div>
+      <div class="transfer-methods">
+        <div class="card">
+          <h3><span class="en">Store and Forward</span></h3>
+          <p>ابتدا کل فریم دریافت و ذخیره می‌شود؛ سپس عملیات هدایت و ارسال انجام می‌گیرد.</p>
+        </div>
+        <div class="card">
+          <h3><span class="en">Cut-Through</span></h3>
+          <p>هدایت فریم پس از دریافت آدرس مقصد و پیش از دریافت کامل فریم آغاز می‌شود.</p>
+        </div>
+      </div>
+      <div class="source">منبع: صفحهٔ ۳۱۳ کتاب</div>
+    </section>
+
+    <section class="slide" id="slide-7" aria-label="VLAN و آدرس MAC">
+      <h2 class="slide-title"><span class="en">VLAN</span> و ارتباط آن با آدرس <span class="en">MAC</span></h2>
+      <div class="title-rule"></div>
+      <div class="vlan-layout">
+        <div class="col-text">
+          <p style="font-size:29px;line-height:1.6;margin-bottom:14px"><span class="en">VLAN</span> مخفف <span class="en">Virtual Local Area Network</span> است.</p>
+          <ul class="point-list">
+            <li><span class="en">Port-based</span>: عضویت بر اساس پورت سوئیچ.</li>
+            <li><span class="en">MAC-based</span>: عضویت بر اساس آدرس <span class="en">MAC</span> دستگاه.</li>
+            <li><span class="en">Layer 3</span>: عضویت بر اساس اطلاعات لایهٔ سوم.</li>
+          </ul>
+          <div class="card vlan-method-note">
+            در روش <span class="en">MAC-based</span>، جدول سوئیچ آدرس‌های MAC دستگاه‌ها و VLAN مربوط به آن‌ها را نگهداری می‌کند.
+          </div>
+        </div>
+        <div class="col-visual">
+          <svg viewBox="0 0 780 330" role="img" aria-label="دسته‌بندی دستگاه‌ها در دو VLAN">
+            <use href="#icon-switch" class="node-hot glow" x="300" y="12" width="180" height="60"/>
+            <path class="wire" d="M350 70L125 164M390 70L275 164"/>
+            <path class="wire-hot" d="M430 70L505 164M470 70L655 164"/>
+            <use href="#icon-pc" class="node glow" x="75" y="155" width="90" height="78"/>
+            <use href="#icon-pc" class="node glow" x="225" y="155" width="90" height="78"/>
+            <use href="#icon-pc" class="node-hot glow" x="460" y="155" width="90" height="78"/>
+            <use href="#icon-pc" class="node-hot glow" x="610" y="155" width="90" height="78"/>
+            <rect x="45" y="250" width="285" height="55" rx="26" class="box"/>
+            <rect x="450" y="250" width="285" height="55" rx="26" class="box-hot"/>
+            <text class="svg-label" x="187" y="286" text-anchor="middle">VLAN 1</text>
+            <text class="svg-label" x="592" y="286" text-anchor="middle" fill="#28d8ff">VLAN 2</text>
+          </svg>
+
+          <div class="card tag-card">
+            <h3>ساختار برچسب <span class="en">IEEE 802.1Q</span></h3>
+            <div class="field-bar">
+              <div class="field medium">TPID<small>0x8100 · ۲ بایت</small></div>
+              <div class="field medium">Priority<small>۳ بیت</small></div>
+              <div class="field small-field">CFI<small>۱ بیت</small></div>
+              <div class="field addr medium">VLAN ID<small>۱۲ بیت</small></div>
+            </div>
+            <p>برچسب پس از آدرس مبدأ و پیش از فیلد Length قرار می‌گیرد.</p>
+          </div>
+        </div>
+      </div>
+      <div class="source">منبع: صفحات ۳۱۸ تا ۳۲۱ کتاب، شکل ۴-۵۱</div>
+    </section>
+
+    <section class="slide" id="slide-8" aria-label="جمع‌بندی و تشکر">
+      <svg class="end-art" viewBox="0 0 1920 1080" aria-hidden="true">
+        <circle cx="1510" cy="500" r="340" fill="none" stroke="rgba(120,170,255,0.18)" stroke-dasharray="5 12" stroke-width="2"/>
+        <circle cx="1510" cy="500" r="220" fill="none" stroke="rgba(40,216,255,0.13)" stroke-width="2"/>
+        <g class="wire flow">
+          <path d="M1510 500L1110 130M1510 500L1835 125M1510 500L1830 920M1510 500L1110 930M1510 500L825 510"/>
+        </g>
+        <g fill="#4f8cff" class="glow">
+          <circle cx="1110" cy="130" r="10"/><circle cx="1835" cy="125" r="10"/><circle cx="1830" cy="920" r="10"/><circle cx="1110" cy="930" r="10"/><circle cx="825" cy="510" r="10"/>
+        </g>
+        <circle cx="1510" cy="500" r="28" fill="#28d8ff" class="glow"/>
+      </svg>
+      <h2 class="slide-title">جمع‌بندی</h2>
+      <div class="title-rule"></div>
+      <ul class="summary-list">
+        <li class="card">۱. آدرس فیزیکی (<span class="en">MAC</span>) مبدأ و مقصد فریم‌های اترنت را مشخص می‌کند.</li>
+        <li class="card">۲. فریم اترنت فیلدهای جداگانه‌ای برای آدرس مبدأ و مقصد دارد.</li>
+        <li class="card">۳. سوئیچ با بررسی آدرس مقصد و جدول آدرس‌ها، فریم را به محل اتصال مناسب هدایت می‌کند.</li>
+        <li class="card">۴. شبکهٔ محلی مجازی دستگاه‌ها را به‌صورت منطقی گروه‌بندی می‌کند؛ آدرس فیزیکی دستگاه می‌تواند معیار عضویت باشد.</li>
+      </ul>
+      <div class="thanks">
+        <h2>از توجه شما سپاسگزاریم.</h2>
+        <p>با تشکر از استاد مینویی و همراهی شما.</p>
+      </div>
+      <div class="sources-text">منبع اصلی: کتاب شبکه‌های کامپیوتری · صفحات ۲۶۰ تا ۲۶۳، ۲۶۶ و ۲۶۷، ۳۱۳ و ۳۱۸ تا ۳۲۱</div>
+    </section>
+
+    <div class="controls">
+      <button class="nav-button" id="prevButton" type="button" aria-label="اسلاید قبلی" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        <span>قبلی</span>
+      </button>
+      <div class="progress-track" id="progressTrack" aria-label="پیشرفت ارائه">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <button class="nav-button" id="nextButton" type="button" aria-label="اسلاید بعدی">
+        <span>بعدی</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+    <div class="slide-counter" id="slideCounter" aria-live="polite"></div>
+  </div>
+</div>
+
+<script>
+const stage = document.getElementById('stage');
+const slides = Array.from(document.querySelectorAll('.slide'));
+const prevButton = document.getElementById('prevButton');
+const nextButton = document.getElementById('nextButton');
+const progressFill = document.getElementById('progressFill');
+const slideCounter = document.getElementById('slideCounter');
+let currentIndex = 0;
+
+function toPersian(number) {
+  return number.toLocaleString('fa-IR');
+}
+
+function showSlide(index) {
+  currentIndex = Math.max(0, Math.min(slides.length - 1, index));
+  slides.forEach((slide, slideIndex) => {
+    const isActive = slideIndex === currentIndex;
+    slide.classList.toggle('active', isActive);
+    slide.setAttribute('aria-hidden', String(!isActive));
+  });
+
+  prevButton.disabled = currentIndex === 0;
+  nextButton.disabled = currentIndex === slides.length - 1;
+  progressFill.style.width = ((currentIndex + 1) / slides.length * 100) + '%';
+  slideCounter.textContent = toPersian(currentIndex + 1) + ' از ' + toPersian(slides.length);
+}
+
+function fitStage() {
+  const scale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+  stage.style.transform = 'translate(-50%, -50%) scale(' + scale + ')';
+}
+
+nextButton.addEventListener('click', () => showSlide(currentIndex + 1));
+prevButton.addEventListener('click', () => showSlide(currentIndex - 1));
+
+document.addEventListener('keydown', (event) => {
+  if (event.altKey || event.ctrlKey || event.metaKey) return;
+  if (event.key === 'ArrowRight') {
+    event.preventDefault();
+    showSlide(currentIndex + 1);
+  }
+  if (event.key === 'ArrowLeft') {
+    event.preventDefault();
+    showSlide(currentIndex - 1);
+  }
+});
+
+window.addEventListener('resize', fitStage);
+fitStage();
+showSlide(0);
+</script>
+</body>
+</html>
